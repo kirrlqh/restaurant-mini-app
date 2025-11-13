@@ -1,0 +1,7 @@
+{
+  "name": "restaurant-mini-app",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "python web_server.py || python3 web_server.py"
+  }
+}
