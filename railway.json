@@ -4,7 +4,7 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "python web_server.py || python3 web_server.py || node -e \"console.log('Python not found, using Node.js fallback')\"",
+    "startCommand": "node server.js",
     "restartPolicyType": "ON_FAILURE"
   }
 }
