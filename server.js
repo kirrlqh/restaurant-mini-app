@@ -2,7 +2,9 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 8080;
+
+console.log(`🔄 MINI APP: Starting on port ${PORT}`);
 
 const MIME_TYPES = {
   '.html': 'text/html',
@@ -14,7 +16,6 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   console.log(`📨 Request: ${req.url}`);
 
-  // Все пути ведут на index.html (SPA)
   let filePath = req.url === '/' ? '/index.html' : req.url;
   filePath = path.join(__dirname, 'static', filePath);
 
@@ -23,7 +24,8 @@ const server = http.createServer((req, res) => {
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      // Если файл не найден - отдаем index.html
+      console.log(`❌ File not found: ${filePath}`);
+      // Возвращаем index.html для SPA
       fs.readFile(path.join(__dirname, 'static', 'index.html'), (err, data) => {
         if (err) {
           res.writeHead(404);
@@ -34,15 +36,15 @@ const server = http.createServer((req, res) => {
         }
       });
     } else {
+      console.log(`✅ Serving: ${filePath}`);
       res.writeHead(200, { 'Content-Type': mimeType });
       res.end(data);
     }
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`🔄 MINI APP: Starting web server...`);
-  console.log(`🌐 MINI APP: Starting on port ${PORT}`);
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`✅ MINI APP: Running on port ${PORT}`);
   console.log(`📱 Mini App is READY!`);
+  console.log(`🌐 Access via: https://restaurant-mini-app.up.railway.app`);
 });
